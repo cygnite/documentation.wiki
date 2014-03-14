@@ -1,4 +1,3 @@
-## **Quick Start**
 
 * Install and Configuration
 * Creating Controller
