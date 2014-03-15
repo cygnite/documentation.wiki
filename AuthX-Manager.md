@@ -1,4 +1,4 @@
-### **AuthX **
+### **AuthX**
 AuthX is authentication component for Cygnite Framework. Now you don't need to register AuthX component to use authentication, just verify components directory registered in **apps/configs/autoload.php** file or not.
 
     Application::load()->registerDirectories(
