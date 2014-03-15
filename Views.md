@@ -52,11 +52,11 @@ You need to activate template engine in your controller in order to use twig tem
 
 Render view page by render function, for example-
 
-   //apps/views/home/welcome.view.php
-   $this->render('welcome')->with(array('name' => 'Cygnite Framework'));// plain php view 
+    //apps/views/home/welcome.view.php
+    $this->render('welcome')->with(array('name' => 'Cygnite Framework'));// plain php view 
 
-   //apps/views/home/index.html.twig
-   $this->render('index')->with(array('name' => 'Cygnite Framework'));// Twig template view 
+    //apps/views/home/index.html.twig
+    $this->render('index')->with(array('name' => 'Cygnite Framework'));// Twig template view 
 
 ## **Render view with Twig Layout**
 
@@ -117,24 +117,24 @@ Lets create admin template layout to render it.
 
 Well! We are done. All your sections will render in corresponding place. You can find sample code shipped with skeleton application. Access any class or files as below-
 
-  use Cygnite\Helpers\Assets;
-  use Cygnite\Helpers\Url;
+    use Cygnite\Helpers\Assets;
+    use Cygnite\Helpers\Url;
 
-  echo Url::getBase(); or Cygnite\Helpers\Url::getBase();
-  echo Assets::addStyle('your style sheet url'); 
-   or 
-  echo Cygnite\Helpers\Assets::addScript('assets/js/cygnite/jquery.js');
+    echo Url::getBase(); or Cygnite\Helpers\Url::getBase();
+    echo Assets::addStyle('your style sheet url'); 
+         or 
+    echo Cygnite\Helpers\Assets::addScript('assets/js/cygnite/jquery.js');
   
 ## **How to access values into view page ?**
 
-   echo $this->author; // You can directly access controller properties into view page.
-   echo $this->email;
+    echo $this->author; // You can directly access controller properties into view page.
+    echo $this->email;
 
 ## **Get view page as string ?**
 
 You can also return your view page as string and store in variable. Pass second parameter as TRUE in render function.
 
 For example
-    $this->render('welcome', TRUE);
+     $this->render('welcome', TRUE);
 
 That's all about views.
