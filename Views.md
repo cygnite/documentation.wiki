@@ -4,7 +4,7 @@ Views are just web pages where your headers,menus,sidebar,contents and footers r
 
 In controllers section you found how to create controller and now lets create views and render it via controller.
 
-## ** Use Plain PHP or Twig Template**
+## **Use Plain PHP or Twig Template**
 
 View are reside into your apps/views/controller-name-as-directory/your-view-file. Now use pain php or use twig templates to create your most elegant, awesome view page. Cygnite Framework has built in support of **twig template** engine. Cygnite Framework also shipped with sample view page using plain php and also with [twig template](http://twig.sensiolabs.org/) layouts. Layouts gives you more flexibility to extends its blocks.
 
@@ -60,7 +60,7 @@ Render view page by render function, for example-
 
 ## **Render view with Twig Layout**
 
-Render your view page with layout. 
+Cygnite Framework has built in support of beautiful, elegant twig template engine. Render your view page with layout. 
 
     //apps/views/home/index.html.twig
 
