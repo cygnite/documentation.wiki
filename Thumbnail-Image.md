@@ -1,4 +1,4 @@
-### ****Resize image using thumbnail component.****
+### **Resize image using thumbnail component.**
 
 Generating thumbnail image is very simple using cygnite framework component which is bundled with framework.
 For Example :
