@@ -52,12 +52,12 @@ Different routing patterns supported by Cygnite router-
 
 When multiple subpatterns are defined, they resulting route handling parameters are passed into the route handling function in the order they are defined in:
 
-   $router->get(
+    $router->get(
           '/users/(\d+)/photos/(\d+)', 
           function($userId, $photoId) {
                echo 'User #' . $userId . ', photo #' . $photoId);
           }
-   );
+    );
 
 ## **Optional Route Subpatterns**
 
