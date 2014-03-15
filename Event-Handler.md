@@ -2,19 +2,18 @@
 
 For Example :
  
-   use Cygnite\Base\Events;
+    use Cygnite\Base\Events;
  
-   $events = new Events();
-   $events->attach('beforeSave', 'applyUserDefinedFunction'); 
-   or
-   $events->attach('afterSave', '\\Apps\\Components\\applyUserDefinedFunction'); 
-   or
-   $events->attach('afterValidation', '\\Apps\\Components\\General@userDefinedFunction');  
-   or
-   $events->attach('event', function () {
+    $events = new Events();
+    $events->attach('beforeSave', 'applyUserDefinedFunction'); 
+    or
+    $events->attach('afterSave', '\\Apps\\Components\\applyUserDefinedFunction'); 
+    or
+    $events->attach('afterValidation', '\\Apps\\Components\\General@userDefinedFunction');  
+    or
+    $events->attach('event', function () {
        echo "Hellow Here.";
-   });
- 
+    }); 
  
  ## **Trigger Event**
 
@@ -38,6 +37,6 @@ For Example :
 Provide event name to deattach. If you want to deattach all event then just call flush method. 
 For Example :
   
-   $events->flush('event'); // flush perticular event.
-   or
-   $events->flush(); // deattach all events
+    $events->flush('event'); // flush perticular event.
+    or
+    $events->flush(); // deattach all events
