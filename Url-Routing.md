@@ -95,7 +95,7 @@ To make things complete use quantifiers to require the correct amount of numbers
 
 Router supports Before Route Middlewares, which are executed before the route handling is processed. Like route handling functions, you hook a handling function to a combination of one or more HTTP request methods and a specific route pattern.
 
-$session = new Cygnite\Libraries\Session();
+    $session = new Cygnite\Libraries\Session();
 
     $router->before(
             'GET|POST', 
