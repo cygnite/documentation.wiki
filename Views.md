@@ -6,7 +6,7 @@ In controllers section you found how to create controller and now lets create vi
 
 ## **Use Plain PHP or Twig Template**
 
-View are reside into your apps/views/controller-name-as-directory/your-view-file. Now use pain php or use twig templates to create your most elegant, awesome view page. Cygnite Framework has built in support of **twig template** engine. Cygnite Framework also shipped with sample view page using plain php and also with [twig template](http://twig.sensiolabs.org/) layouts. Layouts gives you more flexibility to extends its blocks.
+View are reside into your **apps/views/controller-name-as-directory/your-view-file**. Now use pain php or use twig templates to create your most elegant, awesome view page. Cygnite Framework has built in support of **twig template** engine. Cygnite Framework also shipped with sample view page using plain php and also with [twig template](http://twig.sensiolabs.org/) layouts. Layouts gives you more flexibility to extends its blocks.
 
 ## **Simple view page**
 
@@ -75,8 +75,11 @@ Cygnite Framework has built in support of beautiful, elegant twig template engin
     {% endblock %}
 
     {% block footer %}
-
+       Your footer section if you want to override parent layout
     {% endblock %}
+
+You can find more detail [Documentation of Twig Template](http://twig.sensiolabs.org/documentation)
+
 
 ## **Render view with PHP Layout**
 
