@@ -1,5 +1,3 @@
-## **Routing**
-
 Cygnite framework has powerful routing features which allow you various routing patterns.
 
 The main features of router are -
