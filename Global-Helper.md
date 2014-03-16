@@ -12,8 +12,8 @@ You don't want to process next after displaying output than simply pass second p
 
 ### Get Days Difference
    
-   use Cygnite\Helpers\Helper;
-   echo Helper::daysDiff($date);
+     use Cygnite\Helpers\Helper;
+     echo Helper::daysDiff($date);
 
 By default it will take current date and subtract with given date.
 
