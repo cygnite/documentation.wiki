@@ -44,5 +44,5 @@ Use encode() to encode your url-
 
 Use decode() to decode your encoded url-
 
-   use Cygnite\Helpers\Url;
-   Url::decode('your-url-to-decode');
+     use Cygnite\Helpers\Url;
+     Url::decode('your-url-to-decode');
