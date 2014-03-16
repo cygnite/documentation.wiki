@@ -14,8 +14,7 @@ Cygnite Framework has built in mechanism to make your data secure. You can able 
    
     use Cygnite\Libraries\Encrypt;
 
-    $encrypt = new Encrypt;
-    $mystring = $encrypt->encode("Encrypt my string as secure format");
+    $mystring = Encrypt::instance()->encode("Encrypt my string as secure format");
 
 ### **How to decrypt sting ?**
 
@@ -23,7 +22,6 @@ Decrypt your encrypted string as below-
 
     use Cygnite\Libraries\Encrypt;
 
-    $encrypt = new Encrypt;
-    echo $encrypt->decode($myEncryptedString);
+    echo Encrypt::instance()->decode($myEncryptedString);
 
 Encryption library also used to encrypt session details which is depends on your salt key in application.php file.
