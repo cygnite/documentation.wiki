@@ -25,8 +25,4 @@ The session configuration is stored in **apps/configs/session.php** file. By def
 
         Session::instance()->trash();
 
-
-
-
-
-
+We are working on session manager to have much more features into it in up coming release.
