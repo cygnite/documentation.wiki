@@ -1,0 +1,48 @@
+### How to get Url Segment ?
+
+Get your url segments as below-
+
+     http://www.cygniteframework.com/projects/index.php/users/list/23
+     http://www.cygniteframework.com/projects/users/list/23
+
+     use Cygnite\Helpers\Url;
+     echo Url::segment(2);
+
+Cygnite Framework always counts from your front controller "index.php", if available in url else it counts from your root path. The above url segment will print "list" as result.
+
+### How to get base path of application ?
+
+Cygnite Framework even don't care whether you have set base path or not, it will guess your base path and set up for your application. Get your application base path as below. 
+
+      use Cygnite\Helpers\Url;
+      echo Url::getBase();
+
+It returns http://www.cygniteframework.com/projects/ as result.
+
+### Redirect to another page ?
+
+Redirect one page to another page-
+
+     use Cygnite\Helpers\Url;
+     Url::redirectTo('Your Url to redirect');
+
+### How to refresh/reload the Page ?
+
+With same above method you can reload your page.
+
+     use Cygnite\Helpers\Url;
+     Url::redirectTo('users/names','Refresh');
+
+### How to encode the url ?
+
+Use encode() to encode your url-
+
+     use Cygnite\Helpers\Url;
+     Url::encode('your-url-to-encode');
+
+### How to decode the url ?
+
+Use decode() to decode your encoded url-
+
+   use Cygnite\Helpers\Url;
+   Url::decode('your-url-to-decode');
