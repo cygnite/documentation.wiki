@@ -1,4 +1,3 @@
-
 Cygnite Framework allows you to cache your page with three popular way-
 
 * File Cache
@@ -9,11 +8,11 @@ Cygnite Framework allows you to cache your page with three popular way-
 
 You can configure cache in **apps/configs/application.php** to use cygnite file cache system.
 
-i.   Enable cache in your config file by TRUE/ FALSE
-ii.  Give your cache name which name cache should generate. Default value is cf_cache.
-iii. You can also change your cache file extensions by config.
-iv.  Provide cache type to **file** to cache using dummy file cache.
-v.   Your cache files are stored into your apps/temp/cache/ folder. You can optionality change your path in config.
+* i.   Enable cache in your config file by TRUE/ FALSE
+* ii.  Give your cache name which name cache should generate. Default value is cf_cache.
+* iii. You can also change your cache file extensions by config.
+* iv.  Provide cache type to **file** to cache using dummy file cache.
+* v.   Your cache files are stored into your apps/temp/cache/ folder. You can optionality change your path in config.
 
 ### **How to cache your page ?**
 
