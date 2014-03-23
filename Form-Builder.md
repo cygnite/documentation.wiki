@@ -4,7 +4,7 @@ Dealing with html form is one of the day to day and challenging task for a devel
 
 ### **Create a Simple Form**
 
-You can build your amusing forms in controller and pass the object into your view. Suppose if you want to build a contact us form with contact information, also with add/edit functionalities where Cygnite Framework gives you flexibility to build forms in two different way.
+You can build your amusing forms inside controller and pass the object into your view. Suppose if you want to build a contact us form with contact information, also with add/edit functionalities where Cygnite Framework gives you flexibility to build forms in two different way.
 
 * Get the form instance and add elements to it, create your form. 
   1. Build Form without Closure.
@@ -129,7 +129,7 @@ Similarly you can render other html fields, you have to provide your form field 
 
 For example -
 
-If you want to render other html elements simply pass first parameter as type of the element (addElement()) or If you are using array of element than pass as type-
+If you want to render other html elements simply pass first parameter as **type of the element** (addElement()) or If you are using array of element then pass as type as below-
 
 ### **Checkbox** -
      ->addElement('checkbox', 'user_name' , array(
