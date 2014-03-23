@@ -1,6 +1,6 @@
 ## **Get Form Validator Instance**
 
-Validate your form input using validator is very simple. Get your validator instance, set rules, run validator, that's all. Your job done.
+Validating your form inputs are very simple and expresive. Get your validator instance, set rules, run validator, that's all. Your job done.
 
 For Example :
  
