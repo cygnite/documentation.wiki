@@ -17,13 +17,15 @@ You can even make the command short and simple to perform same operation with yo
     php cygnite generate:crud controller_name table_name
 
 You can remove database name from the command as above, by doing that cygnite will identify default database connection from your configuration file **apps/configs/database.php** to generate crud.
-Above single line of command avail you sample crud operation against your table.
+Above single line of command make you available sample crud operation against your table.
 
 ### Sample Application 
 
-Let us create a sample application using generate command. Let us generate Records controller, Categories model and appropiate views with pagination. 
+Let us create a sample application using generate command. Let us generate Records controller, Categories model and appropiate views. 
 
      php cygnite generate:crud records categories
+
+Controller, Model, Views, Fields Validation and Pagination etc all these nice features requires you to write simple generate command.
 
 > Remember your **controller name** and **table name** should be underscore prefix.
 
