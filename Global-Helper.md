@@ -6,7 +6,7 @@ For example-
 
     show($resultArray);
 
-You don't want to process next after displaying output than simply pass second parameter as exit.
+If you don't want to process after displaying output than simply pass second parameter as exit.
 
     show($resultArray,'exit');
 
@@ -15,7 +15,7 @@ You don't want to process next after displaying output than simply pass second p
      use Cygnite\Helpers\Helper;
      echo Helper::daysDiff($date);
 
-By default it will take current date and subtract with given date.
+By default it will take the current date and subtract with given date.
 
 ### Split your string as array
 
