@@ -38,7 +38,7 @@ For Example :
   
 Above code give you the result of $_POST['author']['name'];
 
-> [Note: Cygnite Framework allows you to retrive till second level post array value as above.]
+> [Note: Cygnite Framework allows you to retrieve till second level post array value as above.]
 
 ## **Retrieve only needed input**
 
