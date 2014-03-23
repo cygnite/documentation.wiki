@@ -8,7 +8,7 @@ Get your url segments as below-
      use Cygnite\Helpers\Url;
      echo Url::segment(2);
 
-Cygnite Framework always counts from your front controller "index.php", if available in url else it counts from your root path. The above url segment will print "list" as result.
+Cygnite Framework always counts from your front controller "index.php". It counts if index.php is available in url else from your root path. The above url segment will print "list" as result.
 
 ### How to get base path of application ?
 
