@@ -9,13 +9,13 @@
 
 [ CRUD defined by Wikipedia:](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete)
 
-CRUD is the day to day task for every developers. Writing queries and running against database may be painfull some point of time for developers, where Cygnite Framework takes your all pain and provides you covinient way of running database queries with active record and Query builder. Cygnite Framework makes your Create, Read, Write, Delete extremely simple and expressive.
+CRUD is the day to day task for every developers. Writing queries and running against the database may be painful at some point of time for developers, where Cygnite Framework takes your pain and provides you covinient way of running database queries with the ActiveRecord and Query builder. Cygnite Framework makes your Create, Read, Write, Delete operations extremely simple and expressive.
 
 ***
 
 ### **Create or Save Records into database**
 
-This is where Cygnite makes your job so simple, it follows activerecord style. Every model class act as a database table object. Save records into a table using instance of your model. Here we register a new user for our blog by simply instantiating a object of Users model and finally save it into table.
+This is where Cygnite makes your job so simple, it follows activerecord style. Every model class act as a database table object. Save records into a table using instance of your model. Here we register a new user for our blog by simply instantiating a object of Users model and finally save it into a table.
 
      use Apps\Models\Users;
 
@@ -26,24 +26,24 @@ This is where Cygnite makes your job so simple, it follows activerecord style. E
      $user->gender = 'Male';
      $user->save();
 
-The above code is equivalent of writing -
+The above code is equivalent of writing.
 
       #sql => INSERT INTO `users` (first_name, last_name, email_address, gender) VALUES('Sanjoy', 'Dey', 'sanjoy09@hotmail.com', 'Male');
 
-Is it n't much easier to records into database.
+Isn't much easier to create a record into the database.
 
-> We recommand to have auto increment primary field name as 'id'. Get the last inserted id by your user object "**$user->id;**";
+> We recommend you to have auto increment primary field name as 'id'. Get the last inserted id by your user object "**$user->id;**";
 
 
 ***
 
 ### **Read or Select From Table**
 
-Retrieving rows from a table is very easy and expressive using Cygnite Dynamic finders. 
+Retrieving rows from a table is very easy and simple by using Cygnite Dynamic finders and Query builder. 
 
 ### Query Builder 
 
-Select perticular collumns or all collumns of table with single line of code.
+Select a particular collumn or all collumns of the table with single line of code.
 
      $data = $this->select('first_name,last_name,email_address')->findAll();
      or
@@ -51,14 +51,14 @@ Select perticular collumns or all collumns of table with single line of code.
 
 ### **Using Where Condition**
 
-Single where does multiple tasks. For example - 
+Single where method does multiple tasks. For example.
 
 Using Single Where condition
 
       $this->where('name', 'Sanjoy', '=');
       #sql => WHERE `name` = 'Sanjoy';
 
-### Using multiple where conditions with AND -
+### Using multiple where conditions with AND
 
       //Where with AND conditions
       $where = array(
@@ -96,7 +96,7 @@ Using Single Where condition
       $this->where($whereIn);
       #sql => WHERE `name` IN ('Cygnite', 'ORM', 'ActiveRecord');
 
-> [Note: Limitation - Single condition cannot pass as array format into where condition. It will give unknown result.]
+> [Note: Limitation - You cannot single condition as an array format into the where method. It will give you unknown result.]
 
 ### Using Order By
 
@@ -106,7 +106,7 @@ Using Single Where condition
 
      $this->groupBy(array('name'));
 
-Group By with multiple fields-
+Group By with multiple fields
 
      $this->groupBy(array('name','id'));
 
@@ -120,7 +120,7 @@ Group By with multiple fields-
 
 All together in a single line
 
-You can now execute queries in a single line something like this. 
+You can now execute queries in a single line of code, as shown below. 
 
       $this->select("first_name, last_name, email_address")
            ->where($where)
@@ -129,14 +129,14 @@ You can now execute queries in a single line something like this.
            ->limit(3)
            ->findAll();
 
-### Resultset types-
+### Resultset types
 
-By Default Cygnite active record will return you results as object format. You can also get the results as different ways simply passing type into your findAll() method. Currently there are GROUP, BOTH, JSON, ASSOC, OBJ, COLUMN different types are supported by activerecord.
+By default Cygnite ActiveRecord will return you the results in the form of object. You can also get the results in different ways, simply by passing result type into findAll() method. Currently there are GROUP, BOTH, JSON, ASSOC, OBJ, COLUMN different types are supported by ActiveRecord.
 
-For example- 
+For example
 $this->select('*')->findAll('JSON');
 
-> [Note: $this can be used only if you are building query inside in your model class. If you are trying to access query builder from controller then you need to create an model instance to access fluent query builder.]
+> [Note: $this should be used only if you are building query inside in your model class. If you are trying to access the query builder from the controller then you need to create an model instance to access fluent query builder. $user->select("*")->findAll(); ]
 
 
 ***
@@ -144,7 +144,7 @@ $this->select('*')->findAll('JSON');
 
 ### Updating Record in a Table
 
-We access model instance to update records in an table. Its very simple than you think. It works similar as INSERT/ Create works.
+We access model instance to update the records in a table. It's very simple than you think. It works similar as INSERT/CREATE works.
 
      use Apps\Models\Users;
 
@@ -163,15 +163,15 @@ You will still have last id echo $user->id; //20
 
 ### Delete 
 
-**Deleting a record in a Table**-
+**Deleting a record from the Table**
       
      use Apps\Models\Users;
 
      $user = new Users();
      $user->trash(23);
 
-**Deleting multiple records from Table** -
+**Deleting multiple records from the Table**
 
      $user->trash(array(21,22,23,34), true);
 
-We are still under active development to reduce your pain and we will bring much more features.
+We are still under the active development to bring much more features.
