@@ -59,3 +59,24 @@ Cygnite Dynamic finders also allow you to find records by column.
 
 > [Note: Your table fields should be prefixed with underscore and while accessing dynamic finders it should be **StudlyCaps**. findBy...() followed by column name. We are adding more features into finder methods to make your job much simple.]
 
+### Find records by multiple Columns (Using AND Conditions)
+
+    Categories::findByUserNameAndAuthorAndEmpNumber(array('John', 'Sanjoy Dey', 'Emp10064'));
+    #sql 1=> SELECT * FROM `categories` WHERE `user_name` = 'John' AND `author` = 'Sanjoy Dey'
+    AND `emp_number` = 'Emp10064';
+
+You can add multiple columns with **AND** conditions using dynamic finders.
+
+### Find records by multiple Columns (Using Or Conditions)
+
+    Categories::findByUserNameOrIsAdminOrEmpNumber(array('Admin', 'Yes', '232')
+    #sql 1=> SELECT * FROM `categories` WHERE `user_name` = 'Admin' Or `is_admin` = 'Yes' 
+    Or `emp_number` = '232';
+
+### Find records by sql query
+
+    Categories::findBySql("SELECT `category_name`, 'sub_category', 'description' FROM `category_master`");
+
+
+
+    
