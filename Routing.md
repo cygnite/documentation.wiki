@@ -48,7 +48,7 @@ Different routing patterns supported by Cygnite router-
 
 > Note: The leading / at the very beginning of a route pattern is not mandatory, but is recommended.
 
-When multiple subpatterns are defined, they resulting route handling parameters are passed into the route handling function in the order they are defined in:
+When multiple subpatterns are defined, the route handle parameters, are passed into the route handling function in the order they are defined:
 
     $router->get(
           '/users/(\d+)/photos/(\d+)', 
