@@ -109,3 +109,8 @@ Above command will up your migration and also create a version in your database.
 You can rollback your latest migration with below command.
 
      php cygnite migrate down
+
+### Seed Data with Migration
+
+> Work in Progress.
+
