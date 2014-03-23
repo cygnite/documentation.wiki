@@ -83,7 +83,7 @@ You can find more detail [Documentation of Twig Template](http://twig.sensiolabs
 
 ## **Render view with PHP Layout**
 
-Cygnite Framework also allows you to render layout template using plain php. You can change it's sections based on your needs. Lets us see how to render template by it's controller. For example-
+Cygnite Framework also gives you flexibility to render layout template using plain php. You can change it's sections based on your needs. Lets us see how to render template by it's controller. For example-
 
     $this->createSections(
             array(
