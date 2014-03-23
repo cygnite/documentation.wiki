@@ -1,4 +1,4 @@
-Cygnite actively uses active record pattern and its dynamic finder method are makes it more expresive.
+Cygnite actively uses active record pattern and its dynamic finders makes it more expresive.
 
 ### **Using Dynamic Finders**
 
