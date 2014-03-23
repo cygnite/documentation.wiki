@@ -17,7 +17,7 @@ The session configuration is stored in **apps/configs/session.php** file. By def
 
 ### Move Session value to trash
 
-* Remove a perticular value from session-
+* Remove a particular value from session.
 
         Session::instance()->trash('key');
 
