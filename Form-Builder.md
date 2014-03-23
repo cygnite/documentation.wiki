@@ -4,8 +4,7 @@ Dealing with html form is one of the day to day and challenging task for a devel
 
 ### **Create a Simple Form**
 
-Suppose you want to build a contact us form with displaying contact information and add and edit contacts.
-Cygnite Framework gives you flexibility to build forms two different way -
+You can build your amusing forms in controller and pass the object into your view. Suppose if you want to build a contact us form with contact information, also with add/edit functionalities where Cygnite Framework gives you flexibility to build forms in two different way.
 
 * Get the form instance and add elements to it, create your form. 
   1. Build Form without Closure.
