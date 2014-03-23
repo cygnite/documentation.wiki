@@ -2,7 +2,7 @@ Cygnite actively uses active record pattern and its dynamic finders makes it mor
 
 ### **Using Dynamic Finders**
 
-Dynamic finders are fully model based, these provides quick and easy way to access your data from table. The finder make use of [__callStatic()](http://in2.php.net/manual/en/language.oop5.overloading.php#object.callstatic) to invoke undefinded static methods via your model. Your model is the access point of dynamic finders. You may wonder by looking at static syntax of finder method, but all finder method invoked via instance of your model.
+Dynamic finders are fully model based, these provides quick and easy way to access your data from table. The finder make use of [__callStatic()](http://in2.php.net/manual/en/language.oop5.overloading.php#object.callstatic) to invoke undefinded static methods via your model. Your model is the access point of dynamic finders. You may wonder by looking at the static syntax of finder methods, but all finder methods are invoked via instance of your model.
 
 ### Fetch All data From Table
 
