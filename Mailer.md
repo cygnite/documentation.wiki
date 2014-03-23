@@ -1,12 +1,12 @@
 ### **Configuration**
 
-Cygnite Framework provides you clean and simple wrapper of most popular SwiftMailer library. Mail configurations are avilable in **apps/configs/application.php**. Basic configuration done with smtp transport. You can change configuration based on your application need, change host, username, password, port, your admin email which is globally accessible in your application. 
+Cygnite Framework provides you a clean and simple wrapper which is build on most popular SwiftMailer library. Mail configurations are avilable in **apps/configs/application.php**. Basic configuration can be done with smtp transport. You can change the configuration based on your application needs, change host, username, password, port, your admin email which is globally accessible in your application. 
 
 ### **Send Email With Cygnite Mailer**
 
-Sending email with Cygnite Mailer is very simple with expressive syntax. Get admin email from your configuration or provide one to set from address. 
+Sending email with Cygnite Mailer is very simple with beatiful syntax. Get admin email from your configuration or provide one to set from address. 
 
-* Set From Address-
+* Set From Address
 
         use Cygnite\Helpers\Config;
 
@@ -32,7 +32,7 @@ Sending email with Cygnite Mailer is very simple with expressive syntax. Get adm
            }
         );
 
-### **Sending Email to Multiple Recipents**
+### **Sending Email to Multiple Recipients**
 
       // Using setTo() to set all recipients in one go
         $mailer->getMessageInstance()->setTo(array(
@@ -82,8 +82,4 @@ You can also set priority of the message. Set the priority as an integer between
 
 For more details [Setting the Message Priority](http://swiftmailer.org/docs/messages.html#setting-the-message-priority)
 
-> Note: You have full access on swiftmailer library via Mailer. For more documentation you also can have 
-a look at [SwiftMailer Documentation](http://swiftmailer.org/docs/messages.html).
-
-
-    
+> Note: You have full access on swiftmailer library via Mailer. For more documentation please have a look  [SwiftMailer Documentation](http://swiftmailer.org/docs/messages.html).    
