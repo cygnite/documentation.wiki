@@ -1,6 +1,6 @@
 Input Instance
 
-Cygnite Framework takes all your pain and make your job simple. Accessing your post input values very easy and don't worry about security, it escapes your string internally. Create Imput instance to retrive user inputs. 
+Cygnite Framework takes all your pain and make your job simple. Accessing your post inputs are very easy and don't worry about security, Cygnite escapes your string internally. Create Input instance to retrive user inputs. 
 
 For Example :
 
