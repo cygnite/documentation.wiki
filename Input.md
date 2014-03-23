@@ -22,7 +22,7 @@ For Example :
       ................
     }  
 
-## **How to retrive all post values ?**
+## **How to retrieve all post values ?**
 
 ### Retrive particular field value
 
@@ -30,7 +30,7 @@ For Example :
         echo $input->post('author'); // Sanjoy Dey
     }
 
-### or If you want to retrive array field value
+### or If you want to retrieve array field value
  
     if ($input->hasPost('btnSubmit') == true)  {
         echo $input->post('author.name'); // Sanjoy Dey 
@@ -40,7 +40,7 @@ Above code give you the result of $_POST['author']['name'];
 
 > [Note: Cygnite Framework allows you to retrive till second level post array value as above.]
 
-## **Retrive only needed input**
+## **Retrieve only needed input**
 
 Framework also allow you to remove unwanted post value from the array as follows.
 
