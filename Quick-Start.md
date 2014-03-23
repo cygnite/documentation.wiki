@@ -1,4 +1,3 @@
-
 * Install and Configuration
 * Creating Controller
 * Creating Model
@@ -7,18 +6,21 @@
 * Display Data in View
 * Generate Crud 
 
-## **Install and Configurations**
+### **Install and Configurations**
 
-No complicated xml/yaml configuration files. Simply install software via composer latest software, configure your database connection in apps/configs/database.php and you are ready to start your awesome application.
+No complicated xml/yaml configuration files. Simply install latest software via composer, configure your database connection in apps/configs/database.php and you are ready to start your awesome application.
 
-## **Server Requirements**
+###
+
+
+### **Server Requirements**
 
 The Cygnite Framework has a very few system requirements:
     
    * PHP >= 5.3x
    * MCrypt PHP Extension
     
-## **Creating Controller**
+### **Creating Controller**
 
 To get started, there are sample controller available inside apps/controllers directory. You can also create controller. 
 
@@ -44,7 +46,7 @@ Example-
        }
     }
 
-## **Creating Model**
+### **Creating Model**
 
 Cygnite Skeleton application also shipped with sample model into your apps/models/ directory. You can create your model in same directory to inrect with your database. Your model class name should  be StudlyCaps, every model class act as simple orm to map your database tables as objects, Cygnite Model follows activerecord style highly inspired by ruby on rails. Your table name must be lowercase followed by underscore prefix. 
 
@@ -81,7 +83,7 @@ Example- If your table name is > guest_book then your model name should be > Gue
         }
    }
  
-## **Creating View**
+### **Creating View**
 
 Next, lets create simple view to display our welcome page which is reside in apps/views directory. Example- 
 <br>
@@ -97,7 +99,7 @@ Next, lets create simple view to display our welcome page which is reside in app
 
 You can also create template layout and render the sections into it. Cygnite Framework has built in support for most elegant and powerful twig template engine. For more details check views.
 
-## **Routing**
+### **Routing**
 
 Cygnite Framework has powerful routing features. You can use routerconfig.php inside your apps directory. Also you can write powerful rest api with simple closure object with routes.php. Cygnite Framework also gives you flexibility to call controller with parameters from your router directly.
 
@@ -126,7 +128,7 @@ Example -
 
 For brief details please have a look into routing guide. 
  
-## **Display data into view**
+### **Display data into view**
 
 Let us see how to display data into view. 
 
@@ -143,7 +145,7 @@ You need to assign values to view as by simply passing values to with function. 
     echo $this->author;
     echo $this->email;
 
-## **Generating Crud**
+### **Generating Crud**
 
 Cygnite Cli now makes your job much simpler. You can create simple crud operation via terminal. For more details have a look at Cygnite Cli - Crud Generator
 
