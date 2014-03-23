@@ -6,7 +6,7 @@ Set your encryption key in **apps/configs/application.php** file. By default we 
          'cf_encryption_key'  => 'cygnite-shaXatB.............59c4mrez',
     );
 
-> Note: You must have mcrypt extension installed in your system to use of encryption as well as session library.
+> Note: You must have mcrypt extension installed in your system to use encryption and session library.
 
 ### **How to encrypt sting ?**
 
