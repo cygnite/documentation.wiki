@@ -1,7 +1,7 @@
 ### Overview
-Create your database version control using Cygnite Migration commands. Migration commands convenient way to alter your database schema over time and stay you up to date. In most of the database driven application we often need to keep track of database schema changes similar thing as we do with our source code. For example after you make your application live in production server, you may want to add a new column or add a index to the table. This is where Cygnite Migration tool comes to action, now you can keep track of your alteration with Cygnite Migration tool. 
+Create your database version control using Cygnite Migration commands. The Migration commands gives you convenient way to alter your database schema over time and stay you up-to-date. In most of the database driven application we often need to keep track of database schema changes, similar thing as we do with our source code (with git, svn etc.). For example once your application is in production server, you may want to add a new column or add a index to the table. This is where Cygnite Migration tool comes to action, now you can keep track of your alteration with Cygnite Migration tool. 
 
-Cygnite migration tool is inspired by Ruby on Rails. Migrations are coupled with Cygnite Schema Builder to manage your database schema.
+Cygnite migration tool is inspired by Ruby on Rails migration. Migrations are coupled with Cygnite Schema Builder to manage your database schema.
 
 ### Creating a Migration
 
@@ -9,7 +9,7 @@ Create your first migration with **migrate:init** command.
 
     php cygnite migrate:init users
 
-The above command will generate class with timestamp prefix into **apps/database/migrations/xxxx_users.php** but nothing into it. As follows-
+The above command will generate class with timestamp prefix into **apps/database/migrations/xxxx_users.php** but nothing into it. As follows
 
      use Cygnite\Database\Schema;
 
@@ -37,7 +37,7 @@ The above command will generate class with timestamp prefix into **apps/database
 
 You can make use of up method to run migration up and down to rollback your migration. Use [Schema Builder](https://github.com/cygnite/documentation/wiki/Schema-Builder) to alter your schema. 
 
-> Note: You need not to set table name if you create a migration class same as your table name. Also schema builder optionally allows you to set table name **$table->tableName = 'registration';**
+> Note: You need not to set table name if you create a migration class same as your table name. Also Schema Builder optionally allows you to set the table name **$table->tableName = 'registration';**
 
 ### Migration Up
 
@@ -98,11 +98,11 @@ Let us see an example how to create a table and alter it with migration
 
 ### Run Migrations : UP
 
-Once done with appropiate changes on your latest migration file you need to run migration to reflect changes into database. 
+Once done with appropiate changes on your latest migration file, you need to run migration to reflect changes into database. 
 
      php cygnite migrate
 
-Above command will up your migration and also create a version in your database. 
+Above command will up your migration into database and also create a new version in your database **migrations table**. 
 
 ### Run Migrations : DOWN
 
@@ -113,4 +113,3 @@ You can rollback your latest migration with below command.
 ### Seed Data with Migration
 
 > Work in Progress.
-
