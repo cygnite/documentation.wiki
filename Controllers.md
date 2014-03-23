@@ -13,11 +13,11 @@ You can also change the default action for your controller with above configurat
 
 Controllers are resides in apps/controllers/ directory.
 
-All controllers must have nameapces included in the top of the page also controller name must be prefixed with Controller. Every Controllers must extends **AbstractBaseController**. All methods of controllers should have prefixed with Action. 
+All controllers must have namesapces included at the top of the page and also controller name must be prefixed with the Controller. Every Controllers must extends **AbstractBaseController**. All methods of controllers should have prefixed with Action. 
 Example- 
     indexAction
 
-You can import classes by use keyword under namespaces. For example let us create a simple controller to render simple view (plain php view page) and see how it is works-
+You can import classes by the use of **use keyword** under namespaces. For example let us create a simple controller to render simple view (plain php view page) and see how it is works-
 
     namespace Apps\Controllers;
 
