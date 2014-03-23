@@ -4,7 +4,7 @@ We believe in painless developement. Generating pagination is very simple with C
 
 ### **Pagination with Model**
 
-You just have to set how many records should display per page in your model. And there are two way you can set current page number -
+You just have to set in your model how many records should display per page. And there are two ways we can set page number.
 
 1. Set page number using model. or 
 2. Set page number using fetchAll() method.
