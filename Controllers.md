@@ -69,7 +69,7 @@ So you can call same action as follows.
 
 ## **How to import Class/Libraries/Helpers/Models into controller ?**
 
-Cygnite Framework makes your work very simple and enjoyable. Your all files are autoloaded, just declare namespace to import your files in runtime. Cygnite Framework using lazy loading concept, so you can declare n number of namespace into your controller, no need to worry about performance, class will get autoloaded once you create object of the class.
+Cygnite Framework makes your work very simple and enjoyable. All files are autoloaded, just declare namespace to import your files in runtime. Cygnite Framework using lazy loading concept, so you can declare n number of namespace into your controller, no need to worry about performance, class will get autoloaded once you create object of the class.
 
 For example -
     
