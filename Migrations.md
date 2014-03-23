@@ -15,24 +15,24 @@ The above command will generate class with timestamp prefix into **apps/database
 
      class Users extends Migration
      {
-	/**
-	 * Run the migrations up.
-	 * @return void
-	 */
-	public function up()
-	{
-            //Your schema to migrate
+	  /**
+	   * Run the migrations up.
+	   * @return void
+	   */
+	   public function up()
+	   {
+              //Your schema to migrate
 		
-	}
+	   }
 
-	/**
-	 * Revert back your migrations.
-	 * @return void
-	 */
-	public function down()
-	{
-            //Roll back your changes done by up method.		 
-	}
+	  /**
+	   * Revert back your migrations.
+	   * @return void
+	   */
+	   public function down()
+	   {
+              //Roll back your changes done by up method.		 
+	   }
     }
 
 You can make use of up method to run migration up and down to rollback your migration. Use [Schema Builder](https://github.com/cygnite/documentation/wiki/Schema-Builder) to alter your schema. 
