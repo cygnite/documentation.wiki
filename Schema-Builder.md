@@ -10,8 +10,8 @@ Closure used to create a new database table. Schema will create a Table if not e
      use Cygnite\Database\Schema; 
 
      Schema::getInstance(
-	$this,
-	function ($table) {
+	 $this,
+	 function ($table) {
 	/**
          * Override table name . By default schema will take your model name as table,
 	 * Optionally you can overwrite table name here.
@@ -40,9 +40,9 @@ Closure used to create a new database table. Schema will create a Table if not e
 		   ),
 		   'InnoDB',
 		   'latin1'
-		)->run();
-	      } 
-          ); 
+		  )->run();
+	    } 
+        ); 
 
 ### Has Table 
 
@@ -121,9 +121,3 @@ Closure used to create a new database table. Schema will create a Table if not e
     }
 
 That's all about the schema builder. Simply run and enjoy building table schema. You will find much more features in next release. Stay connected.
-
-
-
-
-
-     
