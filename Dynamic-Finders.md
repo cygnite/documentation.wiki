@@ -34,11 +34,11 @@ Consider your model called Categories.
 Equivalent of writing sql query -
      #sql => SELECT * FROM `categories`;
 
-You may optionally pass order by into all() method
+You may optionally pass order into all() method
 
     Categories::all(array(
-                       'orderBy' => 'id desc'
-    ));
+                       'orderBy' => 'id desc')
+                    );
 
 ### Find by primary key
  
