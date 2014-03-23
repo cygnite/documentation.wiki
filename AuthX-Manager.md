@@ -65,7 +65,7 @@ For example -
     
 ### **Authenticate users with AuthX Component**
 
-After setting up the details you need to pass user inputs to be validated into Authx component. On attempt validation it will return you TRUE or FALSE as well as it component will save your user information into the session with key you provided.
+After setting up the details you need to pass user inputs to be validated into Authx component. On the attempt of validation it will return TRUE or FALSE boolean values,and save user information into the session with the key you provided.
 
     use Cygnite\BaseController;
     use Apps\Components\Authx\Authentication;
