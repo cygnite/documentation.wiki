@@ -14,9 +14,9 @@ For Example :
  Or 
     $input = Input::getInstance();     
 
-## Determine your post value existance
+## Determine your post value existence
 
- Verify yout have post values or not.
+ Verify your have post values or not.
 
     if ($input->hasPost('btnSubmit') == true)  {
       ................
