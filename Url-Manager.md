@@ -10,7 +10,7 @@ Get your url segments as below-
 
 Cygnite Framework always counts from your front controller "index.php". It counts if index.php is available in url else from your root path. The above url segment will print "list" as result.
 
-### How to get base path of application ?
+### Getting base path of application ?
 
 Cygnite Framework even don't care whether you have set base path or not, it will guess your base path and set up for your application. Get your application base path as below. 
 
@@ -19,7 +19,7 @@ Cygnite Framework even don't care whether you have set base path or not, it will
 
 It returns http://www.cygniteframework.com/projects/ as result.
 
-### Redirect to another page ?
+### Redirecting to another page
 
 Redirect one page to another page-
 
@@ -28,21 +28,21 @@ Redirect one page to another page-
 
 ### How to refresh/reload the Page ?
 
-With same above method you can reload your page.
+With the same above redirectTo() method you can reload your page.
 
      use Cygnite\Helpers\Url;
      Url::redirectTo('users/names','Refresh');
 
 ### How to encode the url ?
 
-Use encode() to encode your url-
+Use encode() function to encode your url.
 
      use Cygnite\Helpers\Url;
      Url::encode('your-url-to-encode');
 
 ### How to decode the url ?
 
-Use decode() to decode your encoded url-
+Use decode() function to decode your encoded url.
 
      use Cygnite\Helpers\Url;
      Url::decode('your-url-to-decode');
