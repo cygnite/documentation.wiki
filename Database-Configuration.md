@@ -1,6 +1,6 @@
 Set up your database connections
 
-Cygnite makes your database configuration extremely simple. It is lazy loaded connections. You can setup your database connections in **apps/configs/database.php**. Setting up multiple database connections very easy.
+Cygnite makes your database configuration extremely simple. It is lazy loaded connections. You can setup your database connections in **apps/configs/database.php**.
 
 For Example :
  
