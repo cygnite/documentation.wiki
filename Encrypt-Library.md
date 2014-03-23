@@ -10,7 +10,7 @@ Set your encryption key in **apps/configs/application.php** file. By default we 
 
 ### **How to encrypt sting ?**
 
-Cygnite Framework has built in mechanism to make your data secure. You can able to encrypt your string as below-
+Cygnite Framework have built-in mechanism to make your data secure. You can able to encrypt your string as below-
    
     use Cygnite\Libraries\Encrypt;
 
@@ -24,4 +24,4 @@ Decrypt your encrypted string as below-
 
     echo Encrypt::instance()->decode($myEncryptedString);
 
-Encryption library also used to encrypt session details which is depends on your salt key in application.php file.
+Encryption class is used to encrypt session details, which also depends on your **salt key** configured inside application.php file.
