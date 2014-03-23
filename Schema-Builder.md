@@ -1,11 +1,11 @@
 ### Introduction
 
-Cygnite provide a simple and flexible way to build your database database scheme. Currently schema builder supports wide used open source database mysql. Schema builder reduce all your pain of writing raw queries. 
-Cygnite Schema builder also used for Database **[Migration](https://github.com/cygnite/documentation/wiki/Migrations)**.
+Cygnite provides you a simple and flexible way to build your database scheme. Currently schema builder supports wide used open source database mysql. Schema builder reduce all your pain of writing raw queries. 
+Cygnite Schema builder is also used for Database **[Migration](https://github.com/cygnite/documentation/wiki/Migrations)**.
 
 ### Create a Table 
 
-Closure used to create a new database table. Schema will create a Table if not exists. 
+Closure is used to create a new database table. Schema will create a Table if doesn't exists. 
 
      use Cygnite\Database\Schema; 
 
@@ -13,8 +13,8 @@ Closure used to create a new database table. Schema will create a Table if not e
 	 $this,
 	 function ($table) {
 	/**
-         * Override table name . By default schema will take your model name as table,
-	 * Optionally you can overwrite table name here.
+         * By default schema will take your model name as table name,
+	 * Optionally you can also overwrite table name as below.
 	 *  $table->tableName = 'users'; 
 	 */
 	 $table->create(
@@ -120,4 +120,4 @@ Closure used to create a new database table. Schema will create a Table if not e
         echo "Table dropped";
     }
 
-That's all about the schema builder. Simply run and enjoy building table schema. You will find much more features in next release. Stay connected.
+This is all about the Schema Builder. Simply run and enjoy building the table schema. You will find much more features in the next releases. Stay connected.
