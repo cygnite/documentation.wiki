@@ -35,4 +35,4 @@ Let's us enjoy our application simply browsing URL-
 
 [Crud operation using Cygnite CLI](https://lh3.googleusercontent.com/-tX-wEOxd7KU/Uy6oR6-0mtI/AAAAAAAAAb8/FxdnlI8Xi0I/w1013-h445-no/cygnite-sample-crud_operation.png)
 
-> You don't have to include index.php in url, because Cygnite skeleton application shipped with .htaccess.
+> You don't have to include index.php in url, because Cygnite skeleton application already shipped with .htaccess.
