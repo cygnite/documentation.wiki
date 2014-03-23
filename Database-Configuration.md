@@ -17,5 +17,4 @@ For Example :
         }
      );
 
-Above configuration "db" is default connection. Don't worry about application performance, all connections are lazy loaded, untill you create a object of model class connection will not be active. You will enjoy 
-working with ActiveRecord models.
+In the above configuration the "db" is the default connection. Don't worry about the application performance, all connections are lazy loaded, untill you create an object of model class, the connection will not be active. You will enjoy working with the Cygnite ActiveRecords.
