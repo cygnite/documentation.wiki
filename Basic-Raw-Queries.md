@@ -1,10 +1,10 @@
 ### What Database Driver Cygnite Supports ?
 
-Cygnite Framework query builder currently supports MySql database as default. Since we are using PDO as database layer, you can also write raw PDO prepare queries to handle other database queries. We are actively working on query builder to support other databases as well. 
+Cygnite Framework query builder currently supports the well know MySql database by default. Since we are using PDO as database abstraction layer, you can also write PDO queries to handle other databases. We are actively working on ActiveRecord to support other databases as well. 
 
 ### How to write raw queries ?
 
-Cygnite Framework allows you to write your own raw queries alongside query builder. Before executing queries we need to setup database configurations. Setup your database configuration in **apps/configs/database.php** file. You need to provide your database connection name and primary key in model, Let  ActiveRecord to know against which database you want to run queries. 
+Cygnite Framework gives you flexibility to write your own raw queries alongside the query builder. Setup your database configuration in **apps/configs/database.php** file. You need to provide your database connection name and primary key in model, Let  ActiveRecord to know against which database you want to run queries. 
 Let us see now how to fetch data using raw queries. 
 
      // Return mulltiple users from table
@@ -23,7 +23,7 @@ Let us see now how to fetch data using raw queries.
          return $this->query("Your INSERT query")->execute();
      }
 
-### Call your model function using it's object-
+### Call your model function using it's object
      
      use Apps\Models\Users;
 
