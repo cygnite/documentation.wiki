@@ -1,6 +1,6 @@
 ## **Get Cookie Instance**
 
-Get your cookie instance to manapulate cookies. 
+Get your cookie instance to manipulate cookies. 
 For Example :
  
     use Cygnite\Cookie;
@@ -36,6 +36,6 @@ Setting cookie is very simply.
 
 ## **Destroy cookies**
 
-Destroy your unwanted cookies by cookie name.
+Destroy unwanted cookies by cookie name.
 
     $cookie->destroy('cygniteCookie') ; 
