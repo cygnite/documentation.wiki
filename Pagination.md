@@ -39,7 +39,7 @@ You just have to set in your model how many records should display per page. And
 
 2. If you don't wish to set current page number using model you can use Finder method to set current page number to pagination.
 
-        $products = ShoppingProducts::fetchAll(
+        $products = ShoppingProducts::all(
                array(
                    'orderBy' => 'id desc',
                    'paginate' => array(
