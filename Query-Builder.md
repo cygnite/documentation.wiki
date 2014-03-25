@@ -9,7 +9,7 @@
 
 [ CRUD defined by Wikipedia:](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete)
 
-CRUD is the day to day task for every developers. Writing queries and running against the database may be painful at some point of time for developers, where Cygnite Framework takes your pain and provides you covinient way of running database queries with the ActiveRecord and Query builder. Cygnite Framework makes your Create, Read, Write, Delete operations extremely simple and expressive.
+CRUD is the day to day task for every developers. Writing queries and running against the database may be painful at some point of time for developers, where Cygnite Framework takes your pain and provides you convenient way of running database queries with the ActiveRecord and Query builder. Cygnite Framework makes your Create, Read, Write, Delete operations extremely simple and expressive.
 
 ***
 
