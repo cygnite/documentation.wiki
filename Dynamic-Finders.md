@@ -40,6 +40,18 @@ You may optionally pass order into all() method
                        'orderBy' => 'id desc')
                     );
 
+### Find first
+You can get the first record from your database by your model object.
+
+    $category = Categories::first();
+    echo "The first category is :".$category->id;
+
+### Find last
+You can get the last record from your database by your model object.
+
+    $category = Categories::last();
+    echo "The last category is :".$category->id;
+
 ### Find by primary key
  
 Select a single record using primary key.
@@ -76,7 +88,3 @@ You can add multiple columns with **AND** conditions using dynamic finders.
 ### Find records by sql query
 
     Categories::findBySql("SELECT `category_name`, 'sub_category', 'description' FROM `category_master`");
-
-
-
-    
