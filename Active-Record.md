@@ -32,8 +32,24 @@ The above code is equivalent of writing.
 
 Isn't much easier to create a record into the database.
 
-> We recommend you to have auto increment primary field name as 'id'. Get the last inserted id by your user object "**$user->id;**";
+> We recommend you to have auto increment primary field name as 'id'. 
 
+###Getting Last Inserted Id
+
+Get the last inserted id by your user object "**$user->id;**";
+
+### Model Events
+
+Cygnite model has various model events, model events are allowing you to hook various functionality. Model events will get triggered before and after database manipulation. 
+
+Following methods are triggered by model
+
+     beforeCreate, afterCreate, beforeUpdate, afterUpdate, beforeSelect, afterSelect, 
+     beforeDelete, afterDelete etc.
+
+When you try to save a new record into database beforeCreate() will trigger by activerecord and afterCreate() will be triggered after saving record into database.  Similarly other methods are called by Cygnite ActiveRecord.
+
+Simply you need to write a method into your model as mentioned above, Cygnite ActiveRecord knows when to trigger those events.
 
 ***
 
