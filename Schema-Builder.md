@@ -1,123 +1,145 @@
-### Introduction
+###Introduction
 
-Cygnite provides you a simple and flexible way to build your database scheme. Currently schema builder supports wide used open source database mysql. Schema builder reduce all your pain of writing raw queries. 
-Cygnite Schema builder is also used for Database **[Migration](https://github.com/cygnite/documentation/wiki/Migrations)**.
+Cygnite provides you a simple and flexible way to build your database scheme. Currently schema builder supports widely used open source database mysql. Schema builder reduce all your pain of writing raw queries. Cygnite Schema builder is also used for Database Migration.
 
-### Create a Table 
+###Create a Table
 
-Closure is used to create a new database table. Schema will create a Table if doesn't exists. 
+Closure object is used to create a new database table. Schema will create a Table if doesn't exists.
 
-     use Cygnite\Database\Schema; 
+                  
 
-     Schema::getInstance(
-	 $this,
-	 function ($table) {
-	/**
-         * By default schema will take your model name as table name,
-	 * Optionally you can also overwrite table name as below.
-	 *  $table->tableName = 'users'; 
-	 */
-	 $table->create(
-		    array(
-		    array('name'=> 'id', 'type' => 'int', 'length' => 11,
-			'increment' => true, 'key' => 'primary'),
-			array('name'=> 'username', 'type' => 'string', 'length' =>100),
-			array('name'=> 'password', 'type' => 'string', 'length'  =>16),
-			array('name'=> 'country', 'type' => 'string', 'length'  =>20),
-			array('name'=> 'city', 'type' => 'string', 'length'  =>16, 'null'=> true),
-			array('name'=> 'is_admin', 'type' => 'enum', 'length'  =>array('yes', 'no')),
-			array('name'=> 'price', 'type' => 'decimal', 'length'  =>'10,2'),
-		        array('name'=> 'depth', 'type' => 'float', 'length'  =>'10,2'),
-			array(
-			      'name'=> 'created_date',
-			      'type' => 'datetime',
-			      'length'  =>"DEFAULT '0000-00-00 00:00:00'"
-			),
-			array('name'=> 'rise_time', 'type' => 'time'),
-			array('name'=> 'time', 'type' => 'timestamp',
-			'length'=> "DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
-			),
-		   ),
-		   'InnoDB',
-		   'latin1'
-		  )->run();
-	    } 
-        ); 
+```php
+use Cygnite\Database\Schema; 
 
-### Has Table 
+ Schema::instance(
+ $this,
+ function ($table) {
+/**
+ * By default schema will take your model name as table name,
+ * Optionally you can also overwrite table name as below.
+ *   
+ */
+ $table->tableName = 'users';
 
-     if ($table->hasTable()->run()) {
-         echo "Table exists";
-     }
+ $table->create(
+        array(
+        array('column'=> 'id', 'type' => 'int', 'length' => 11,
+        'increment' => true, 'key' => 'primary'),
+        array('column'=> 'username', 'type' => 'string', 'length' =>100),
+        array('column'=> 'password', 'type' => 'string', 'length'  =>16),
+        array('column'=> 'country', 'type' => 'string', 'length'  =>20),
+        array('column'=> 'city', 'type' => 'string', 'length'  =>16, 'null'=> true),
+        array('column'=> 'is_admin', 'type' => 'enum', 'length'  =>array('0', '1')),
+        array('column'=> 'price', 'type' => 'decimal', 'length'  =>'10,2'),
+        array('column'=> 'depth', 'type' => 'float', 'length'  =>'10,2'),
+        array('column'=> 'created_at', 'type' => 'datetime'),
+        array('column'=> 'updated_at', 'type' => 'datetime'),
+        array('column'=> 'access_time', 'type' => 'time'),
+        array('column'=> 'time', 'type' => 'timestamp',
+        'length'=> "DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+        ),
+       ),
+       'InnoDB',
+       'latin1'
+      )->run();
+    } 
+ ); 
 
-### Column exists
+```
+###Has Table
 
-     $table->hasColumn('user_details')->run();
+```php
+ if ($table->hasTable()->run()) {
+     echo "Table exists";
+ }
+```
+###Column Exists
 
-### Renaming Table
+```php
+   $table->hasColumn('user_details')->run();
+```
+###Renaming Table
 
-     $table->rename('users_category');
+Rename your table with below command.
 
-### Add Columns
+```php
+    $table->rename('users_category');
+```
+###Add A Column To The Table
+```php
 
-     $table->addColumn(
-                    'features',
-                    'varchar(100) NOT NULL'
-                )->run();
+    $table->addColumn(
+                'features',
+                'varchar(100) NOT NULL'
+            )->run();
+```
+###Add Column After
 
-### Add Column After
+```php
+    $table->addColumn(
+                'description',
+                'varchar(100) NOT NULL'
+            )->after('features')->run();
+```
+###Dropping Single Column
 
-     $table->addColumn(
-                    'description',
-                    'varchar(100) NOT NULL'
-                )->after('features')->run();
+```php
+   $table->dropColumn('features')->run();
+```
+###Drop Multiple Columns
+```php
 
-### Drop Single Column
+    $table->dropColumn(array(
+                      'features',
+                      'user_detail',
+                      'status'
+                  )
+              )->run();
+```
+###Adding Primary Key
 
-     $table->dropColumn('features')->run();
-
-### Drop Multiple Columns
-
-     $table->dropColumn(array(
-                          'features',
-                          'user_detail',
-                          'status'
-                      )
-                  )->run();
-
-### Add Primary Key
-
+```php
      $table->addPrimary('id')->run();
+```
+###Add Multiple Column As Primary Key
 
-### Add Multiple Column As Primary Key
+```php
+    $table->addPrimaryKey(
+                array(
+                    'id', 'some'
+                )
+            )->run();
+```
+###Adding Unique Key
+```php
 
-      $table->addPrimaryKey(
-                    array(
-                        'id', 'some'
-                    )
-                )->run();
+    $table->unique('sunrise')->run();
+```
+###Add Multiple Columns As Unique Key
+```php
 
-### Add Unique Key
+$table->unique(array('depth','rise'), 'users')->run();
+```
+###Dropping Unique Key
 
-     $table->unique('sunrise')->run();
-
-### Add Multiple Columns As Unique Key
-
-     $table->unique(array('depth','rise'), 'users')->run();
-
-### Drop Unique Key
-
+```php
      $table->dropUnique('users')->run();
+```
+###Add And Drop Index Key
 
-### Add And Drop Index Key
-
+```php
     $table->index('is_admin')->run();
     $table->dropIndex('is_admin')->run();
+```
 
-### Drop Table
+###Drop Table
 
-    if ($table->drop('users')->run()) {
-        echo "Table dropped";
-    }
+Drop your table from the database if exists with below command.
+
+```php
+if ($table->drop('users')->run()) {
+    echo "Table dropped";
+}
+```
 
 This is all about the Schema Builder. Simply run and enjoy building the table schema. You will find much more features in the next releases. Stay connected.

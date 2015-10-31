@@ -1,63 +1,80 @@
-### **Configuration**
+##Pagination
 
-We believe in painless developement. Generating pagination is very simple with Cygnite Framework. Very few configuration, almost zero configuration. Cygnite Pagination is completely model based. 
+###Configuration
 
-### **Pagination with Model**
+We believe in painless development. Cygnite pagination is completely model based though you can use it separately. Generating pagination is very simple with almost zero configuration.
 
-You just have to set in your model how many records should display per page. And there are two ways we can set page number.
+###Pagination With Model
 
-1. Set page number using model. or 
-2. Set page number using fetchAll() method.
+You just need to set how many records should display per page in your model. Two ways we can set page number.
 
-1.  Let us consider model is ShoppingProducts.
+* Set page number using model. or
 
-        namespace Apps\Models;
+* Set page number using all() method.
 
-        use Cygnite\Helpers\Url;
-        use Cygnite\Database\ActiveRecord;
+* Let us consider model is ShoppingProduct.
 
-        class ShoppingProducts extends ActiveRecord
-        {
-           //your database connection name
-           protected $database = 'cygnite';
+```php
 
-           protected $primaryKey = 'id';
+namespace Apps\Models;
 
-           public $perPage = 5; // Set Pagination per page
+use Cygnite\Common\UrlManager\Url;
+use Cygnite\Database\ActiveRecord;
 
-           public function __construct()
-           {
-               parent::__construct();
-           }
-         
-           // Set Current Page Number using URL segment
-           protected function pageNumber()
-           {
-               return Url::segment(3);
-           }
-        }
+class Product extends ActiveRecord
+{
+   //your database connection name
+   protected $database = 'cygnite';
 
-2. If you don't wish to set current page number using model you can use Finder method to set current page number to pagination.
+   protected $primaryKey = 'id';
 
-        $products = ShoppingProducts::all(
-               array(
-                   'orderBy' => 'id desc',
-                   'paginate' => array(
-                       'pageNumber' => Url::segment(3)
-                    )
-               )
-         );
+   public $perPage = 5; // Set Pagination per page
 
-That's all you are done. 
+   public function __construct()
+   {
+       parent::__construct();
+   }
 
-### **Create Pagination Links**
+   // Set Current Page Number using URL segment
+   protected function pageNumber()
+   {
+       return Url::segment(3);
+   }
+}
 
-     $links = ShoppingProducts::createLinks();
+```
 
-     <div class="content">
-           .......          
-     </div> 
-     <div id="pagination"> <?php echo $links; ?></div>
+* If you don't wish to set current page number using model, you can also use finder method to set current page number to pagination.
+
+```php
+$products = Product::all(
+       array(
+           'orderBy' => 'id desc',
+           'paginate' => array(
+               'pageNumber' => Url::segment(3)
+            )
+       )
+ );
+```
+That's all you are done.
+
+###Create Pagination Links
+
+Your pagination links will generate with createLinks() and pass into your view page.
 
 
-Your pagination links will genearte with createLinks(), hold links into variable and render it where you would like to display pagination.
+```php
+  $links = Product::createLinks();  
+
+  $this->render('index', array('links' => $links));
+
+```
+###Displaying links into the view page
+
+Render links where you would like to display pagination as below.
+
+ 
+```php
+
+echo $links;
+```

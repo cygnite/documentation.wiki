@@ -1,108 +1,228 @@
-Cygnite Framework allows you to cache your page with three popular way-
+###Improving Performance With Cache  
+Cygnite provides api wrapper for various caching system. Cache allow you to faster access of frequently used or prepopulated data. You may need to use caching system when large amount of code piece always return you same data. By default, Cygnite configured to use file cache driver. You can configure file cache in **/apps/configs/application.php**. File caching system store data into file as json format into **/apps/temp/cache/** folder. However if you are building large application then it is recommend to use memory based caching system, such as Memcached or APC.
+
+Cygnite provides you popular APC, Memcached, File caching api to cache data.
 
 * File Cache
 * APC Cache
 * Memcache
 
-### **Configurations**
+###Configurations
 
-You can configure cache in **apps/configs/application.php** to use cygnite file cache system.
+You can configure **apps/configs/application.php** to use built-in file cache system.
 
-* i.   Enable cache in your config file by TRUE/ FALSE
-* ii.  Give your cache name which name cache should generate. Default value is cf_cache.
-* iii. You can also change your cache file extensions by config.
-* iv.  Provide cache type to **file** to cache using dummy file cache.
-* v.   Your cache files are stored into your apps/temp/cache/ folder. You can optionality change your path in config.
++ Enable cache in your config file by true / false.
++ Provide cache name to generate encrypted file name in your application.php . By default, cache name is "file.cache".
++ You are also allowed to change cached file extension by configuration in the same application.php file.
++ Default location of your cache files is /apps/temp/cache/ folder. You can optionally change storage path in the same configuration file.  
+  
+###Using File Cache: Storing Data In The File Cache
 
-### **How to cache your page ?**
+You can store data in file cache by using factory object as below. For example-
 
-Caching view page is very simple.
 
-For example-
+```php
+ use Cygnite\Cache\Factory\Cache;
 
-     use Cygnite\Libraries\Cache\Storage\FileCache;
+ $file = Cache::make('file', function ($file)
+ {
+     $file->store('name', 'Cygnite PHP Framework');
 
-     FileCache::instance()->save('welcomepage', $this->render("welcome",TRUE));
+     return $file;
+ });
 
-The render method will return your view page as string which used to store in cache.
+```
+###Storing Data In The File Cache With Expire Time
 
-### **How to retrieve your cached page ?**
+You can also set expire time for file cache, meaning that cache will be destroyed after the expire time.
 
-Your cached page are stored into the file as json format which can be retrieve via your cache key. You can pass third parameter expire time to destroy your cached page.
+```php
 
-     use Cygnite\Libraries\Cache\Storage\FileCache;
+ use Cygnite\Cache\Factory\Cache;
 
-     echo FileCache::instance()->fetch('welcomepage');
+ $file = Cache::make('file', function ($file)
+ {
+     $file->store('name', 'Cygnite PHP Framework', $expireTime);
 
-### **APC Caching**
+     return $file;
+ });
 
-APC is one of the most popular caching technique. You should have APC configured in your system to use APC 
-Caching.
+```
+###Storing Data In Different File: Naming Cache
 
-### **Store data into APC**
+By default store() method will save all your cached information into single file. But if you wish to store data into different file based on the name you provide, then you may follow below example.
 
-Store your data or page into APC cache to boost your application performance. For example-
+```php
 
-      use Cygnite\Libraries\Cache\Storage\Apc;
+ use Cygnite\Cache\Factory\Cache;
 
-      Apc::instance()->store($key,$value);
+ $file = Cache::make('file', function ($file)
+ {
+     $file->->as('some-name')->store('name', 'Cygnite PHP Framework');
 
-### Set Lifetime of APC cache
+     return $file;
+ });
 
-You can set cache life time by -
+ // you can get information from cache using same name alias
 
-      use Cygnite\Libraries\Cache\Storage\Apc;
+ echo $file->as('some-name')->get('name');
 
-      Apc::instance()->setLifeTime('Your time in sec');
+```
+###Checking For Existence In Cache
 
-If you don't set life time Cygnite will use default life time of apc cache as 600s.
+```php
 
-### **Retrieve your data from APC**
+ use Cygnite\Cache\Factory\Cache;
 
-Fetch data from APC -
+ $file = Cache::make('file', function ($file)
+ {
+     $file->->as('some-name')->store('name', 'Cygnite PHP Framework'); // with alias
 
-     use Cygnite\Libraries\Cache\Storage\Apc;
+     $file->store('key', 'Store My Content Into Cache'); // Without aliasing 
 
-     Apc::instance()->fetch('Your cache key');
+     return $file;
+ });
 
-### **Manually destroy your data from APC**
 
-Destroy the data from APC by key-
+ if ($file->has('key')) {
+   
+    // .....
+ }
 
-     use Cygnite\Libraries\Cache\Storage\Apc;
+ Or
+ 
+ // Checking existence of cache 
+ if ($file->as('some-name')->has('name')) {
 
-     Apc::instance()->destroy('Your-cache-key');
+    // ......
 
-### **Memcache**
+ }
 
-You must have memcache configured in your system to use this library.
+```
+###Retrieving Data From The File Cache
 
-### Add Your Server
+Your data are stored as json format into file cache. You can simply retrieve data from the cache by the key which used to store.
 
-Call add server method to initialise the server. By default Cygnite connect with localhost and port number 11211.
+```php
 
-    use Cygnite\Libraries\Cache\Storage\CMemCache;
+ echo $file->get('name');
+```
 
-    CMemCache::instance()->addServer($host,$port);
+###Destroying Data From The File Cache
 
-### **Store data into memcache**
+You can destroy all cache from the file using destroyAll(); method and also using destroyExpiredCache() method to destroy only specific cached data which are expired.
 
-Store your data into memcache by key-
+```php
 
-    use Cygnite\Libraries\Cache\Storage\CMemCache;
+ $file->destroyExpiredCache();
+ $file->destroyAll();
 
-    CMemCache::instance()->store($key,$value);
+```
+###Using APC Cache
+You should have APC extension loaded into your machine in order to use APC caching system, else cache will throw exception.
 
-### **Fetch data from memcache**
+###Storing An Item Into APC Cache
 
-    use Cygnite\Libraries\Cache\Storage\CMemCache;
+You can use APC caching technique to boost your application performance. Storing data into APC is similar like file cache.
 
-    CMemCache::instance()->fetch($key);
 
-### **Destroy your data from memcache**
+```php
+  use Cygnite\Cache\Factory\Cache;
 
-    use Cygnite\Libraries\Cache\Storage\CMemCache;
+  $apc = Cache::make('apc', function ($apc)
+  {
+       $apc->store('name', 'Welcome To Cygnite PHP Framework');
 
-    CMemCache::instance()->destroy($key);
+       return $apc;
+  });
 
-That's all about the Cygnite Framework caching system. We are constantly upgrading core files to make it better.
+```
+###Setting Lifetime For APC Cache
+
+Default lifetime of APC cache is 600s. You can optionally set lifetime (expire time) of APC cache as below.
+
+
+```php
+  $apc->setLifeTime('Time in sec');
+```
+
+###Retrieving An Item From APC Memory
+
+```php
+
+ $apc->get('name');
+
+```
+###Destroy Data From The APC Memory
+
+Use the same key to destroy data from APC memory.
+
+```php
+
+ $apc->destroy('name');
+
+```
+###Using Memcache Memory
+
+Before start using remember you must have Memcache configured into your system. Once you configure 'Memcache' class will be available to use.
+
+ Creating A New Server
+
+You need to create a new server in order to save or retrieve data from Memcache. By default, Cygnite connect with localhost and port number 11211.
+
+
+```php
+  use Cygnite\Cache\Factory\Cache;
+
+  $memcache = Cache::make('memcache', function ($memcache)
+  {
+       $memcache->create('host-name', 'port-number');
+
+       return $memcache;
+  });
+
+```
+###Storing An Item Into Memcache Memory
+
+```php
+
+  use Cygnite\Cache\Factory\Cache;
+
+  $memcache = Cache::make('memcache', function ($memcache)
+  {
+       // will connect with default host and port
+       $memcache->create()
+                ->store('key', 'value');
+
+       return $memcache;
+  });
+
+```
+###Retrieving Item From Memcache Memory
+
+```php
+
+ $memcache->get('key');
+
+```
+###Destroying Item From Memcache
+
+
+```php
+ $memcache->destroy('key');
+
+```
+###Getting Instance Of Cache Drivers
+
+If you don't wish to use Closure syntax, you can also get the instance of driver using make() method call.
+
+
+```php
+ use Cygnite\Cache\Factory\Cache;
+
+ $file = Cache::make('file'); // Will return file cache instance
+ $apc = Cache::make('apc'); // Will return APC cache instance
+ $memcache = Cache::make('memcache'); // Will return Memcache instance
+
+```
+That's all about the cygnite caching system. You can also optionally make use of any composer packages for other caching mechanism.

@@ -1,48 +1,76 @@
-### How to get Url Segment ?
+##Url Manager
 
-Get your url segments as below-
+###Getting Url Segment
 
-     http://www.cygniteframework.com/projects/index.php/users/list/23
-     http://www.cygniteframework.com/projects/users/list/23
+Get your url segments as below.
 
-     use Cygnite\Helpers\Url;
-     echo Url::segment(2);
+```php
 
+ http://www.cygniteframework.com/projects/index.php/users/list/23
+ http://www.cygniteframework.com/projects/users/list/23
+
+ use Cygnite\Common\UrlManager\Url;
+
+ echo Url::segment(2);
+
+```
 Cygnite Framework always counts from your front controller "index.php". It counts if index.php is available in url else from your root path. The above url segment will print "list" as result.
 
-### Getting base path of application ?
+###Getting Base Path Of Your Application
 
-Cygnite Framework even don't care whether you have set base path or not, it will guess your base path and set up for your application. Get your application base path as below. 
+Though there is an option to set base url of your application in apps/configs/application.php, but you don't require to set. Cygnite is intelligent enough to guess your application base url and set it up for you while booting. You can get application base path as below.
 
-      use Cygnite\Helpers\Url;
-      echo Url::getBase();
+
+
+  echo Url::getBase();
+
 
 It returns http://www.cygniteframework.com/projects/ as result.
 
-### Redirecting to another page
+###Redirecting To Another Page
 
-Redirect one page to another page-
+You can redirect one page to another using below code.
 
-     use Cygnite\Helpers\Url;
-     Url::redirectTo('Your Url to redirect');
 
-### How to refresh/reload the Page ?
+```php
+   Url::redirectTo('your_controller_name.your_action_name'); 
+    
+   or 
 
-With the same above redirectTo() method you can reload your page.
+   Url::redirectTo('your_controller_name/your_action_name');
 
-     use Cygnite\Helpers\Url;
-     Url::redirectTo('users/names','Refresh');
+```
+###Refresh/Reload the Page
 
-### How to encode the url ?
+You may want to refresh or reload current page. In such cases you can just pass second parameter as 'refresh' to same redirectTo() method to reload your page.
+
+
+```php
+ Url::redirectTo('users/names', 'refresh');
+```
+
+###Getting Referer Url
+
+In some case you may want to check which page user visit from. You can find the referer url as below.
+
+
+```php
+   Url::referredFrom();
+```
+
+###Encoding Url
 
 Use encode() function to encode your url.
 
-     use Cygnite\Helpers\Url;
-     Url::encode('your-url-to-encode');
-
-### How to decode the url ?
+```php
+ use Cygnite\Common\UrlManager\Url;
+ Url::encode('your-url-to-encode');
+```
+###Decoding Url
 
 Use decode() function to decode your encoded url.
 
-     use Cygnite\Helpers\Url;
-     Url::decode('your-url-to-decode');
+```php
+ use Cygnite\Common\UrlManager\Url;
+ Url::decode('your-url-to-decode');
+```
